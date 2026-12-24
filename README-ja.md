@@ -15,7 +15,7 @@
     </p>
     <p align="center">
         <a href="https://skymail.ink">デモサイト</a> · <a href="https://docs.skymail.ink/en/">デプロイガイド</a> ·
-        <a href="/README.md">简体中文</a> | <a href="/README-en.md">English</a> | 日本語
+        <a href="/README.md">English</a> | <a href="/README-zh.md">简体中文</a> | 日本語
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
