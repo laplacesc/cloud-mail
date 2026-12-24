@@ -1,7 +1,7 @@
 # Cloud Mail _(cloud-mail)_
 
 <p align="center">
-    <img src="doc/demo/logo.png" width="80px" alt="Cloud Mail" />
+    <img src="../doc/demo/logo.png" width="80px" alt="Cloud Mail" />
 </p>
 
 [![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&color=F38020&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
@@ -196,6 +196,6 @@ cloud-mail
 
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 许可证
+本项目采用 [MIT](../LICENSE) 许可证
 
 MIT © aslost
