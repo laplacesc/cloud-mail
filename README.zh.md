@@ -1,63 +1,41 @@
+# Cloud Mail _(cloud-mail)_
+
 <p align="center">
-    <img src="doc/demo/logo.png" width="80px" />
-    <h1 align="center">Cloud Mail</h1>
-    <p align="center"><strong>基于 Cloudflare 的一站式邮箱服务平台</strong></p>
-    <p align="center">
-        <a href="https://www.cloudflare.com/" target="_blank">
-            <img src="https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&amp;color=F38020&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare" />
-        </a>
-        <a href="https://github.com/maillab/cloud-mail/releases" target="_blank" >
-            <img src="https://img.shields.io/github/v/release/maillab/cloud-mail?logo=github&amp;logoColor=white" alt="releases" />
-        </a>
-        <a href="https://github.com/maillab/cloud-mail/tree/main?tab=MIT-1-ov-file" target="_blank" >
-            <img src="https://img.shields.io/badge/license-MIT-green" />
-        </a>  
-    </p>
-    <p align="center" >
-        <a href="https://skymail.ink">在线演示</a> · <a href="https://docs.skymail.ink">部署文档</a> ·
-        <a align="center"><a href="README.md">English</a> | 简体中文 | <a href="README-ja.md">日本語</a></a>
-    </p>
-    <p align="center">
-        <a href="https://trendshift.io/repositories/20459" target="_blank" >
-            <img src="https://trendshift.io/api/badge/repositories/20459" alt="trendshift" >
-        </a>
-        <a href="https://hellogithub.com/repository/1b1da1f9ae4c4175baa3d762b4e0ba41" target="_blank">
-            <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=1b1da1f9ae4c4175baa3d762b4e0ba41" alt="HelloGitHub" />
-        </a>
-    </p>
+    <img src="doc/demo/logo.png" width="80px" alt="Cloud Mail" />
 </p>
 
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&color=F38020&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
+[![releases](https://img.shields.io/github/v/release/maillab/cloud-mail?logo=github&logoColor=white)](https://github.com/maillab/cloud-mail/releases)
+[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/maillab/cloud-mail/tree/main?tab=MIT-1-ov-file)
+[![trendshift](https://trendshift.io/api/badge/repositories/20459)](https://trendshift.io/repositories/20459)
+[![HelloGitHub](https://api.hellogithub.com/v1/widgets/recommend.svg?rid=1b1da1f9ae4c4175baa3d762b4e0ba41)](https://hellogithub.com/repository/1b1da1f9ae4c4175baa3d762b4e0ba41)
+[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg)](https://github.com/RichardLitt/standard-readme)
 
-## 项目简介
+基于 Cloudflare 的一站式邮箱服务平台
+
+[English](README.md) | 简体中文 | [日本語](README.ja.md)
+
+本仓库是 [maillab/cloud-mail](https://github.com/maillab/cloud-mail) 的 fork。
 
 只需要一个域名，就可以创建多个不同的邮箱，类似各大邮箱平台，本项目支持部署到 Cloudflare Workers ，降低服务器成本，搭建自己的邮箱服务
 
-## 项目展示
+[在线演示](https://skymail.ink) · [部署文档](https://docs.skymail.ink)
 
-| ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
-|--------------------------|--------------------------|
-| ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
+## 目录
 
+- [背景](#背景)
+- [安装](#安装)
+- [使用](#使用)
+- [项目展示](#项目展示)
+- [目录结构](#目录结构)
+- [推荐项目](#推荐项目)
+- [维护者](#维护者)
+- [贡献](#贡献)
+- [许可证](#许可证)
 
-## 推荐项目
+## 背景
 
-<table>
-  <tr>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">
-        <img width="30" src="https://img.022335.xyz/logo.png" alt="Pixtale" align="middle">
-      </a>
-    </td>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">Pixtale</a>
-    </td>
-    <td valign="middle">
-      一个自托管云存储相册应用
-    </td>
-  </tr>
-</table>
-
-## 功能介绍
+### 功能介绍
 
 - **💰 低成本使用**： 可部署到 Cloudflare Workers 降低服务器成本
 
@@ -83,9 +61,7 @@
 
 - **📜 更多功能**：正在开发中...
 
-
-
-## 技术栈
+### 技术栈
 
 - **平台**：[Cloudflare Workers](https://developers.cloudflare.com/workers/)
 
@@ -104,6 +80,48 @@
 - **数据库**：[Cloudflare D1](https://developers.cloudflare.com/d1/)
 
 - **文件存储**：[Cloudflare R2](https://developers.cloudflare.com/r2/)
+
+## 安装
+
+```bash
+git clone https://github.com/laplacesc/cloud-mail.git
+cd cloud-mail
+pnpm -C mail-worker install
+pnpm -C mail-vue install
+```
+
+### 依赖
+
+- [Node.js](https://nodejs.org/) 24 和 [pnpm](https://pnpm.io/) 11（部署工作流使用的版本）
+- 部署需要 [Cloudflare](https://www.cloudflare.com/) 账户
+
+## 使用
+
+本地开发：先构建一次前端，再启动 Worker：
+
+```bash
+cd mail-worker
+pnpm -C ../mail-vue run build
+pnpm run dev
+```
+
+如需运行前端开发服务器，另开一个终端，在仓库根目录执行：
+
+```bash
+pnpm -C mail-vue run dev
+```
+
+部署前先在 `mail-worker/wrangler.toml` 中配置 D1、KV、R2 绑定和变量（见[部署文档](https://docs.skymail.ink)），然后在仓库根目录执行：
+
+```bash
+pnpm -C mail-worker run deploy
+```
+
+## 项目展示
+
+| ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
+|--------------------------|--------------------------|
+| ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
 
 ## 目录结构
 
@@ -150,14 +168,34 @@ cloud-mail
 └── └── env.release                # 项目配置
 ```
 
+## 推荐项目
+
+<table>
+  <tr>
+    <td valign="middle">
+      <a href="https://github.com/pixtalelab/pixtale">
+        <img width="30" src="https://img.022335.xyz/logo.png" alt="Pixtale" align="middle">
+      </a>
+    </td>
+    <td valign="middle">
+      <a href="https://github.com/pixtalelab/pixtale">Pixtale</a>
+    </td>
+    <td valign="middle">
+      一个自托管云存储相册应用
+    </td>
+  </tr>
+</table>
+
+## 维护者
+
+[@laplacesc](https://github.com/laplacesc)
+
+## 贡献
+
+本 fork 未开启 Issues。上游产品问题请到 [maillab/cloud-mail](https://github.com/maillab/cloud-mail/issues) 或 [Telegram](https://t.me/cloud_mail_tg) 提问；本 fork 相关问题请联系 [@laplacesc](https://github.com/laplacesc)。接受针对本 fork 特有改动的 PR。
+
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 许可证	
+本项目采用 [MIT](LICENSE) 许可证
 
-
-## 交流
-
-[Telegram](https://t.me/cloud_mail_tg)
-
-
-
+MIT © aslost
